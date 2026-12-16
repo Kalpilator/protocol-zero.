@@ -81,7 +81,29 @@ PART_01: aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj0=
 ОБНАРУЖЕНА ЗАПИСЬ №017.
 <a href="record_017.txt" class="hidden-link">ОТКРЫТЬ ЗАПИСЬ</a>
 </p>
-    
+<div style="margin-top:40px; text-align:center;">
+    <p>ОБНАРУЖЕНО СООБЩЕНИЕ?</p>
+
+    <input id="secretInput" type="text" placeholder="ВВЕДИТЕ КОД">
+
+    <button onclick="checkSecret()">ПРОВЕРИТЬ</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function checkSecret() {
+    const secret = "LUFER TA XE E B";
+    const input = document.getElementById("secretInput").value.trim().toUpperCase();
+
+    if (input === secret.split("").reverse().join("")) {
+        window.location.href = "incident.html";
+    } else {
+        document.getElementById("result").textContent = "ДОСТУП ОТКЛОНЁН";
+    }
+}
+</script>    
+
     <!-- PART_02: xPY9kEROGTQ -->
 
 </body>
