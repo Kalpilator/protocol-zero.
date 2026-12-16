@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПРОТОКОЛ НОЛЬ // 02</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: #bdbdbd;
+    font-family: Consolas, monospace;
+    padding: 40px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+h1 {
+    color: #eee;
+    letter-spacing: 5px;
+}
+
+h3 {
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 30px 0;
+}
+
+input, button {
+    background: #111;
+    color: #ccc;
+    border: 1px solid #444;
+    padding: 12px;
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #222;
+}
+
+#result {
+    margin-top: 20px;
+    color: #aaa;
+}
+
+.footer {
+    margin-top: 60px;
+    color: #444;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ПРОТОКОЛ НОЛЬ</h1>
+
+<p>Ты нашёл то, что было спрятано.</p>
+<p>Но это ещё не конец.</p>
+
+<hr>
+
+<h3>04 // ОТСУТСТВИЕ</h3>
+
+<p>
+Я всегда рядом, но меня нельзя увидеть.
+<br><br>
+Я могу заполнить комнату, но у меня нет формы.
+<br><br>
+Что я?
+</p>
+
+<input
+    id="answer"
+    type="text"
+    placeholder="ТВОЙ ОТВЕТ"
+>
+
+<button onclick="check()">ОТВЕТИТЬ</button>
+
+<p id="result"></p>
+
+<div class="footer">
+    PROTOCOL ZERO // BUILD 0.3
+    <br>
+    CONNECTION ESTABLISHED.
+</div>
+
+<script>
+function check() {
+    const answer = document
+        .getElementById("answer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const result = document.getElementById("result");
+
+    if (answer === "темнота") {
+        result.innerHTML =
+            "ТЫ СТАЛ СЛИШКОМ БЛИЗКО.<br><br>" +
+            "МЫ ЗАМЕТИЛИ ТВОЁ ПРИСУТСТВИЕ.";
+    } else {
+        result.textContent =
+            "НЕТ. ПОДУМАЙ ЕЩЁ.";
+    }
+}
+</script>
+
+</body>
+</html>
