@@ -93,10 +93,10 @@ PART_01: aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj0=
 
 <script>
 function checkSecret() {
-    const secret = "LUFER TA XE EB";
+    const secret = "BE EXTRA CAREFUL";
     const input = document.getElementById("secretInput").value.trim().toUpperCase();
 
-    if (input === secret.split("").reverse().join("")) {
+    if (input === secret) {
         window.location.href = "incident.html";
     } else {
         document.getElementById("result").textContent = "ДОСТУП ОТКЛОНЁН";
