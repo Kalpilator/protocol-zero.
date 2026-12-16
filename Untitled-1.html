@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПРОТОКОЛ НОЛЬ</title>
+
+<style>
+body {
+    background: #080808;
+    color: #bdbdbd;
+    font-family: Consolas, monospace;
+    padding: 40px 20px;
+    max-width: 750px;
+    margin: auto;
+}
+
+h1 {
+    color: #eee;
+    letter-spacing: 5px;
+}
+
+input, button {
+    background: #111;
+    color: #ccc;
+    border: 1px solid #444;
+    padding: 10px;
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.hidden-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+}
+
+.hidden-link:hover {
+    color: #777;
+    cursor: pointer;
+}
+
+.puzzle {
+    border-left: 2px solid #444;
+    padding-left: 15px;
+    margin-top: 35px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="gate">
+    <h1>ПРОТОКОЛ НОЛЬ</h1>
+    <p>Введите код доступа.</p>
+
+    <input id="password" placeholder="ACCESS CODE">
+    <button onclick="enter()">Войти</button>
+
+    <p id="error"></p>
+</div>
+
+<div id="content" class="hidden">
+
+    <h1>ПРОТОКОЛ НОЛЬ</h1>
+    <p>WE WERE WAITING.</p>
+    <p>Ты всё-таки нашёл это место.</p>
+
+    <div class="puzzle">
+        <h3>01 // НАЧАЛО</h3>
+        <p>0J3QvtC70Yw=</p>
+        <p>Иногда ответ находится там, где всё начинается.</p>
+
+        <input id="answer1" placeholder="Ответ">
+        <button onclick="checkAnswer(1)">Проверить</button>
+        <p id="result1"></p>
+    </div>
+
+    <div class="puzzle">
+        <h3>02 // СДВИГ</h3>
+        <p>УЙЩЙОБ</p>
+        <p>Каждая буква стоит на одну позицию дальше нужной.</p>
+
+        <input id="answer2" placeholder="Ответ">
+        <button onclick="checkAnswer(2)">Проверить</button>
+        <p id="result2"></p>
+    </div>
+
+    <div class="puzzle">
+        <h3>03 // СИГНАЛ</h3>
+        <p>− · &nbsp; · &nbsp; −</p>
+        <p>Старый способ передавать сообщения.</p>
+
+        <input id="answer3" placeholder="Ответ">
+        <button onclick="checkAnswer(3)">Проверить</button>
+        <p id="result3"></p>
+    </div>
+
+    <div class="puzzle">
+        <h3>ПОСЛЕДНЕЕ СООБЩЕНИЕ</h3>
+        <p>Иногда <a href="puzzle2.html" class="hidden-link">тишина</a> говорит громче слов.</p>
+        <p>Ты уверен, что здесь больше ничего нет?</p>
+    </div>
+
+</div>
+
+<script>
+
+const ACCESS_CODE = "HESTILLHERE";
+
+function enter() {
+    const value = document.getElementById("password").value;
+
+    if (value === ACCESS_CODE) {
+        document.getElementById("gate").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+    } else {
+        document.getElementById("error").textContent = "НЕВЕРНЫЙ КОД.";
+    }
+}
+
+function checkAnswer(level) {
+    const answers = {
+        1: "ноль",
+        2: "тишина",
+        3: "нет"
+    };
+
+    const input = document.getElementById("answer" + level);
+    const result = document.getElementById("result" + level);
+
+    if (input.value.trim().toLowerCase() === answers[level]) {
+        result.textContent = "ПРИНЯТО.";
+    } else {
+        result.textContent = "НЕВЕРНО. ПОПРОБУЙ ЕЩЁ.";
+    }
+}
+
+</script>
+
+</body>
+</html>
+
