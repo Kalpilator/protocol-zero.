@@ -53,7 +53,6 @@ button {
     padding-left: 15px;
     margin-top: 35px;
 }
-
 </style>
 </head>
 
@@ -128,20 +127,38 @@ function enter() {
     }
 }
 
-function checkAnswer(level) {
+async function checkAnswer(level) {
+
     const answers = {
-        1: decodeBase64Utf8("0L3QvtC70Yw="),
-        2: decodeBase64Utf8("0YLQuNGI0LjQvdCw"),
-        3: decodeBase64Utf8("0L3QtdGC")
+        1: "39cfa0fe52d8f189dc1d61813b89b20f082fb9b9e1c5e1ad75284225940d6d9f",
+        2: "aeb38a9d5bb661fd9b7ab210d87a5951462c587cc0dae555bf40e42d24aad1c7",
+        3: "dc9337ff5b423e6828cd8f164d022d3a02b4efeaf7a0d2f60eaa032b7d9dcd3f"
     };
 
     const input = document.getElementById("answer" + level);
     const result = document.getElementById("result" + level);
 
-    if (input.value.trim().toLowerCase() === answers[level]) {
-        result.textContent = "ПРИНЯТО.";
-    } else {
-        result.textContent = "НЕВЕРНО. ПОПРОБУЙ ЕЩЁ.";
+    if (!input || !result || !answers[level]) return;
+
+    const value = input.value.trim().toLowerCase();
+
+    try {
+        const data = new TextEncoder().encode(value);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+
+        const hash = Array.from(new Uint8Array(hashBuffer))
+            .map(byte => byte.toString(16).padStart(2, "0"))
+            .join("");
+
+        if (hash === answers[level]) {
+            result.textContent = "ПРИНЯТО.";
+        } else {
+            result.textContent = "НЕВЕРНО. ПОПРОБУЙ ЕЩЁ.";
+        }
+
+    } catch (error) {
+        result.textContent = "ОШИБКА ПРОВЕРКИ.";
+        console.error(error);
     }
 }
 
@@ -149,4 +166,3 @@ function checkAnswer(level) {
 
 </body>
 </html>
-
