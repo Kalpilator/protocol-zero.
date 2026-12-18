@@ -8,6 +8,32 @@
 
     <h1>АРХИВ ДОСТУПЕН</h1>
     <p>ВЫ ОБНАРУЖИЛИ СЛЕДУЮЩИЙ ЭТАП.</p>
+<script>
+async function checkLogicCode() {
+    const input = document.getElementById("logicCode");
+    const result = document.getElementById("logicResult");
+
+    const value = input.value.trim();
+
+    if (!/^\d{3}$/.test(value)) {
+        result.textContent = "ТРЕБУЕТСЯ ТРЁХЗНАЧНЫЙ КОД.";
+        return;
+    }
+
+    const data = new TextEncoder().encode(value);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+
+    const hashString = Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+
+    if (hashString === "19158c4a7252e121f7367e7e86a3baabbf93fded76110076cfab2b31eb7df887") {
+        result.textContent = "КОД ПРИНЯТ. ДОСТУП РАЗРЕШЁН.";
+    } else {
+        result.textContent = "НЕВЕРНЫЙ КОД.";
+    }
+}
+</script>
 
 </body>
 </html>
