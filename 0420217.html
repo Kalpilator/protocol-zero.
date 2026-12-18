@@ -22,8 +22,6 @@ body {
     padding: 35px 20px 60px;
 }
 
-/* BACKGROUND SYMBOLS */
-
 .symbol-field {
     position: fixed;
     inset: 0;
@@ -37,7 +35,6 @@ body {
     color: #eee;
     opacity: 0.15;
     white-space: nowrap;
-    font-family: monospace;
     user-select: none;
 }
 
@@ -192,6 +189,24 @@ button:hover {
     min-height: 18px;
 }
 
+#finishLink {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #444;
+    text-align: center;
+}
+
+#finishLink a {
+    color: #eee;
+    text-decoration: none;
+    letter-spacing: 3px;
+}
+
+#finishLink a:hover {
+    color: white;
+}
+
 .footer {
     text-align: center;
     color: #444;
@@ -200,20 +215,6 @@ button:hover {
     margin-top: 55px;
 }
 
-@media(max-width: 500px) {
-    .mask {
-        width: 210px;
-        height: 210px;
-    }
-
-    .panel {
-        padding: 17px;
-    }
-
-    .symbol {
-        opacity: 0.11;
-    }
-}
 </style>
 </head>
 
@@ -324,18 +325,16 @@ button:hover {
         </button>
 
         <p id="result"></p>
-        <div id="finishLink" hidden style="text-align:center; margin-top:30px;">
 
-    <p style="color:#888;">
-        ВСЕ ЗАПИСИ ВОССТАНОВЛЕНЫ.
-    </p>
+        <div id="finishLink">
+            <p style="color:#888;">
+                ВСЕ ЗАПИСИ ВОССТАНОВЛЕНЫ.
+            </p>
 
-    <a href="completion.html"
-       style="color:#ddd; text-decoration:none; letter-spacing:3px;">
-        [ ЗАВЕРШИТЬ РАССЛЕДОВАНИЕ ]
-    </a>
-
-</div>
+            <a href="completion.html">
+                [ ЗАВЕРШИТЬ РАССЛЕДОВАНИЕ ]
+            </a>
+        </div>
 
     </div>
 
@@ -351,10 +350,13 @@ async function checkAnswer() {
 
     const input = document.getElementById("answer");
     const result = document.getElementById("result");
+    const finishLink = document.getElementById("finishLink");
 
     const value = input.value
         .toUpperCase()
         .replace(/[^A-Z]/g, "");
+
+    finishLink.style.display = "none";
 
     if (!value) {
         result.textContent = "ОШИБКА: ПУСТОЙ ВВОД.";
@@ -380,6 +382,8 @@ async function checkAnswer() {
 
             result.textContent =
                 "СООБЩЕНИЕ ВОССТАНОВЛЕНО. ЗАПИСЬ 017 ПОДТВЕРЖДЕНА.";
+
+            finishLink.style.display = "block";
 
         } else {
 
