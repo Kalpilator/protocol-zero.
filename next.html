@@ -4,17 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ПРОТОКОЛ НОЛЬ</title>
+<title>ПРОТОКОЛ НОЛЬ // ARCHIVE</title>
 
 <style>
 body {
     background: #080808;
     color: #aaa;
     font-family: Consolas, monospace;
-    text-align: center;
-    padding: 70px 20px;
     max-width: 750px;
     margin: auto;
+    padding: 60px 20px;
 }
 
 h1 {
@@ -26,7 +25,6 @@ h1 {
     margin-top: 40px;
     border-left: 2px solid #444;
     padding: 20px;
-    text-align: left;
     line-height: 1.7;
 }
 
@@ -36,13 +34,30 @@ input, button {
     border: 1px solid #444;
     padding: 12px;
     font-family: inherit;
+    margin-top: 10px;
 }
 
 button {
     cursor: pointer;
 }
 
-#logicResult {
+button:hover {
+    background: #1b1b1b;
+}
+
+.hidden {
+    display: none;
+}
+
+#recordText {
+    white-space: pre-wrap;
+    line-height: 1.8;
+    color: #bbb;
+    font-family: Consolas, monospace;
+}
+
+.status {
+    color: #888;
     margin-top: 20px;
 }
 </style>
@@ -66,15 +81,121 @@ button {
     <p>738 — ни одной верной цифры.</p>
     <p>780 — одна цифра верна, но стоит не на своём месте.</p>
 
-    <input id="logicCode" type="text" maxlength="3" placeholder="ВВЕДИТЕ КОД">
-    <button onclick="checkLogicCode()">ПРОВЕРИТЬ</button>
+    <input id="logicCode"
+           type="text"
+           maxlength="3"
+           placeholder="ВВЕДИТЕ КОД">
 
-    <p id="logicResult"></p>
+    <button onclick="openContainer()">ПРОВЕРИТЬ</button>
+
+    <p id="logicResult" class="status"></p>
+
+</div>
+
+<div id="recordPanel" class="puzzle hidden">
+
+    <h3>ЗАПИСЬ ВОССТАНОВЛЕНА</h3>
+
+    <pre id="recordText"></pre>
+
+    <input id="eventTime"
+           type="text"
+           maxlength="4"
+           placeholder="ЧЧММ">
+
+    <button onclick="checkTime()">ПРОВЕРИТЬ ВРЕМЯ</button>
+
+    <p id="timeResult" class="status"></p>
 
 </div>
 
 <script>
-async function checkLogicCode() {
+
+// ==================================
+// SYSTEM / ARCHIVE CONFIGURATION
+// ==================================
+
+const SYSTEM_VERSION = "019.4";
+const ARCHIVE_MODE = "RECOVERY";
+const LEGACY_MODE = false;
+
+const retiredRoutes = [
+    "old_archive.html",
+    "mirror_03.html",
+    "backup_017.html"
+];
+
+const orphanPackets = [
+    "QkFEX1BBQ0tFVA==",
+    "Tk9UX1RIRV9LRVk=",
+    "RkFJTFVSRV8wMTk="
+];
+
+const noiseTable = [
+    17, 04, 29, 11, 83, 02, 71, 19
+];
+
+void SYSTEM_VERSION;
+void ARCHIVE_MODE;
+void LEGACY_MODE;
+void retiredRoutes;
+void orphanPackets;
+void noiseTable;
+
+
+// ==================================
+// ENCRYPTED DATA STORAGE
+// ==================================
+
+const archiveFragments = [
+
+    // DECOY 01
+    "QkFEX1BBQ0tFVA==",
+
+    // FRAGMENT C
+    "Hd733ZtB2WpakLY7kU3kPB5gdkkvCoe+/CKCU/ckZTv5GA1oUCtGR/jMECy/HAV47BvLIPFdrtdgNeIoleRYLoxVuZYK+sPDiiygJSrCdVVRA+33Yj9wAgprW1GJ5xd7t+lY20TfHhOxDWbNScE9Qb4hCSOexR9/hYsc2GyY5qKL0lsVaEHbqdlAB1nF+owwkySa6+jgb7bm23qCOTb2Q8xAUhRE/L00p5isivCAImi4eZeUBl+qzuK7DU/mQbaT1gbNXeA7cIaxoJxSTtNw",
+
+    // DECOY 02
+    "Tk9UX1RIRV9LRVk=",
+
+    // FRAGMENT A
+    "coWPfzfEa2TlirJSXUdDP1BSsLmnxW4wLeL4Bq9DZRFadLwWiQLY5g+iQZPQQ88vUDoL4TKs1kH1KtNQBxOqdTVaftipTwhsQ7Cled/FQxFM4zlVGD/TMzZdaAcWU8fNXnmooE+g1qSYcmNXl1UvWvKw1mc4AwUhpUC30zfMIn778FdOATkwawEu5zfQ0CJBop017jN9",
+
+    // FRAGMENT B
+    "exJXsw40JvPPEgoxESkWHPa26u/CyDKLXUEu18HLjUotqvDF8kzTYUgxH/bAnj0f0c0IuzNBqBd56MK/yAiDztlH8d+zP8YkRnjlpcg4TNTfkJc4jPbybWUcIKQCYGP4nKfQa5LGFLgmeBelMhtLnuSmTMbhVVjmlkMZWBMbCyD060cWGY4i1NwWtcoantd58ULMkdX2"
+];
+
+const reconstructionOrder = [3, 4, 1];
+
+
+// ==================================
+// SMALL UTILITY FUNCTIONS
+// ==================================
+
+function fromBase64(value) {
+    const raw = atob(value);
+
+    return Uint8Array.from(
+        raw,
+        char => char.charCodeAt(0)
+    );
+}
+
+function buildArchivePacket() {
+
+    return reconstructionOrder
+        .map(position => archiveFragments[position])
+        .join("");
+
+}
+
+
+// ==================================
+// CONTAINER ACCESS
+// ==================================
+
+async function openContainer() {
+
     const input = document.getElementById("logicCode");
     const result = document.getElementById("logicResult");
 
@@ -85,19 +206,137 @@ async function checkLogicCode() {
         return;
     }
 
-    const data = new TextEncoder().encode(value);
-    const hash = await crypto.subtle.digest("SHA-256", data);
+    result.textContent = "ВЫПОЛНЯЕТСЯ ПРОВЕРКА...";
 
-    const hashString = Array.from(new Uint8Array(hash))
-        .map(b => b.toString(16).padStart(2, "0"))
+    try {
+
+        const passwordKey = await crypto.subtle.importKey(
+            "raw",
+            new TextEncoder().encode(value),
+            "PBKDF2",
+            false,
+            ["deriveKey"]
+        );
+
+        const saltParts = [
+            "dY8y",
+            "16vJf67B",
+            "yRHUx663ng=="
+        ];
+
+        const salt = fromBase64(saltParts.join(""));
+
+        const ivParts = [
+            "X4xydT",
+            "K6gr7P",
+            "XPtb"
+        ];
+
+        const iv = fromBase64(ivParts.join(""));
+
+        const encryptionKey = await crypto.subtle.deriveKey(
+
+            {
+                name: "PBKDF2",
+                salt: salt,
+                iterations: 200000,
+                hash: "SHA-256"
+            },
+
+            passwordKey,
+
+            {
+                name: "AES-GCM",
+                length: 256
+            },
+
+            false,
+
+            ["decrypt"]
+
+        );
+
+        const encryptedData = fromBase64(
+            buildArchivePacket()
+        );
+
+        const decryptedData = await crypto.subtle.decrypt(
+
+            {
+                name: "AES-GCM",
+                iv: iv
+            },
+
+            encryptionKey,
+
+            encryptedData
+
+        );
+
+        const recoveredText = new TextDecoder().decode(
+            decryptedData
+        );
+
+        document.getElementById("recordText").textContent =
+            recoveredText;
+
+        document.getElementById("recordPanel")
+            .classList.remove("hidden");
+
+        result.textContent = "КОНТЕЙНЕР ОТКРЫТ.";
+
+    } catch (error) {
+
+        result.textContent = "ДОСТУП ОТКЛОНЁН.";
+
+    }
+
+}
+
+
+// ==================================
+// SECONDARY RECORD VALIDATION
+// ==================================
+
+async function checkTime() {
+
+    const input = document.getElementById("eventTime");
+    const result = document.getElementById("timeResult");
+
+    const value = input.value.trim();
+
+    if (!/^\d{4}$/.test(value)) {
+        result.textContent = "ФОРМАТ: ЧЧММ.";
+        return;
+    }
+
+    const bytes = new TextEncoder().encode(value);
+
+    const digest = await crypto.subtle.digest(
+        "SHA-256",
+        bytes
+    );
+
+    const hash = Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
         .join("");
 
-    if (hashString === "19158c4a7252e121f7367e7e86a3baabbf93fded76110076cfab2b31eb7df887") {
-        result.textContent = "КОД ПРИНЯТ. ДОСТУП РАЗРЕШЁН.";
+    if (
+        hash === "737513f7afb8668a9c9a489db2c4812419ad909bbc7d1989611852d8535909e7"
+    ) {
+
+        result.textContent =
+            "СОВПАДЕНИЕ ПОДТВЕРЖДЕНО. ЗАПИСЬ СОХРАНЕНА.";
+
     } else {
-        result.textContent = "НЕВЕРНЫЙ КОД.";
+
+        result.textContent =
+            "ВРЕМЕННАЯ МЕТКА НЕ СОВПАДАЕТ.";
+
     }
+
 }
+
 </script>
 
 </body>
